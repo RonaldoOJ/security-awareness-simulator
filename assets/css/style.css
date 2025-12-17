@@ -1,0 +1,240 @@
+/* =========================
+   APPLE-LIKE TYPOGRAPHY
+========================= */
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("../fonts/SF-Pro-Display/sf-pro-display_light.woff2") format("woff2");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("../fonts/SF-Pro-Display/sf-pro-display_regular.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("../fonts/SF-Pro-Display/sf-pro-display_medium.woff2") format("woff2");
+  font-weight: 500;
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #000;
+}
+
+body {
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f5f5f7;
+  background: radial-gradient(ellipse at top, #111 0%, #000 70%);
+  min-height: 100vh;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app {
+  max-width: 980px;
+  margin: auto;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   HERO (Apple style)
+========================= */
+
+.hero {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero p {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  color: #a1a1a6;
+  font-weight: 300;
+}
+
+/* =========================
+   CARD (INVISIBLE APPLE CARD)
+========================= */
+
+.card {
+  position: relative;
+  padding: 4rem;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(30px);
+}
+
+/* subtle glow */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0)
+  );
+  pointer-events: none;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.level {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #86868b;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+#description {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #d2d2d7;
+  font-weight: 300;
+}
+
+/* =========================
+   OPTIONS (Apple Buttons)
+========================= */
+
+#options {
+  margin-top: 3rem;
+}
+
+button {
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  color: #f5f5f7;
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.12);
+  transform: scale(1.01);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.progress {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: #86868b;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-image: url("../icons/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.25;
+  z-index: -3;
+}
+
+.bg-deco {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.25;
+  filter: blur(0.2px);
+  z-index: -2;
+}
+
+/* Left decoration */
+.deco-1 {
+  top: 15%;
+  left: -120px;
+  width: 420px;
+  animation: floatSlow 18s ease-in-out infinite;
+}
+
+/* Right decoration */
+.deco-2 {
+  bottom: 10%;
+  right: -140px;
+  width: 460px;
+  animation: floatSlow 22s ease-in-out infinite reverse;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.bg-layer {
+  background-image: url("../icons/background.png");
+  opacity: 1 !important;
+  z-index: 0 !important;
+}
+
+.app {
+  position: relative;
+  z-index: 10;
+}
+
+.bg-layer {
+  opacity: 0.25;
+}
+
+.bg-deco {
+  opacity: 0.35;
+}
+
+
